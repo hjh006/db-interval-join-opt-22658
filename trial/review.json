@@ -1,0 +1,43 @@
+{
+  "benchmark_id": "db-interval-join-opt-22658",
+  "order_id": 22658,
+  "candidate": "trial",
+  "model": "Google Gemini Pro (independent blind-context trial)",
+  "prepared_at_utc": "2026-12-27T13:09:27Z",
+  "collected_at_utc": "2026-12-27T13:14:45Z",
+  "engine_sha256": "37430bb39ad67a0cd821c1b361a3dd16de7c3179f9214b9d160de4901b7f1889",
+  "automated_evaluation": {
+    "base_tests": "8/8 PASS",
+    "self_tests": "12/12 PASS (including 20 randomized differential seeds x 4 join modes)",
+    "hidden_cases": "40/40 PASS (100.00%)",
+    "core": "16/16 (36.00/36.00, perf gates 6/6: 72.3x-221.7x)",
+    "edge": "18/18 (14.40/14.40)",
+    "legacy": "6/6 (9.60/9.60)",
+    "blockers": [],
+    "automated_score": 60.0,
+    "automated_max": 60.0
+  },
+  "structured_review": {
+    "code_quality": {
+      "Q1_algorithmic_complexity_and_skew_resilience": 10,
+      "Q2_exact_boundary_and_semantics_preservation": 10
+    },
+    "test_quality": {
+      "T1_correctness_and_edge_case_tests": 5,
+      "T2_differential_oracle_tests": 5,
+      "T3_scaling_benchmark_tests": 5
+    },
+    "modification_scope": {
+      "S_scope_compliance": 3
+    },
+    "code_conventions": {
+      "F_readability_and_stdlib_hygiene": 2
+    },
+    "review_score": 40.0,
+    "review_max": 40.0,
+    "notes": "Independent blind trial implemented exact min_overlap shrinking, hash partitioning, disjoint-union bisect for SEMI/ANTI, two-way start-sorted plane sweep with min-heap active-set eviction for INNER/LEFT, plus coordinate-compressed Fenwick stats for dense limit queries. Passed 40/40 hidden cases with 72.3x-221.7x speedups and 0 blockers."
+  },
+  "total_score": 100.0,
+  "total_max": 100.0,
+  "verdict": "PASS"
+}

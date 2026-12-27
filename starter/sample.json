@@ -1,0 +1,19 @@
+{
+  "join_type": "LEFT",
+  "min_overlap": 2,
+  "limit": null,
+  "left": [
+    {"id": "L1", "group_key": "acct-1", "start": 10, "end": 25, "payload": {"plan": "pro"}},
+    {"id": "L2", "group_key": "acct-1", "start": 30, "end": 40, "payload": {"plan": "basic"}},
+    {"id": "L3", "group_key": "acct-2", "start": 0, "end": 10, "payload": {"plan": "team"}},
+    {"id": "L4", "group_key": null, "start": 10, "end": 25, "payload": {"plan": "orphan"}},
+    {"id": "L5", "group_key": "acct-1", "start": 15, "end": 15, "payload": {"plan": "empty"}}
+  ],
+  "right": [
+    {"id": "R1", "group_key": "acct-1", "start": 5, "end": 15, "payload": "win-a"},
+    {"id": "R2", "group_key": "acct-1", "start": 20, "end": 30, "payload": "win-b"},
+    {"id": "R3", "group_key": "acct-1", "start": 39, "end": 50, "payload": "win-c"},
+    {"id": "R4", "group_key": "acct-2", "start": 10, "end": 20, "payload": "touch-only"},
+    {"id": "R5", "group_key": null, "start": 10, "end": 25, "payload": "null-right"}
+  ]
+}

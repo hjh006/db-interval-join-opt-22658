@@ -1,0 +1,15 @@
+{
+  "name": "drop_prefix_max_in_semi_anti_binary_search",
+  "description": "Single-hunk classic interval-index regression: checks only the single predecessor right interval r_eff_ends[idx] instead of prefix_max_eff_end[idx] in SEMI/ANTI binary search. Passes all 8 base tests, all 6 legacy tests, and all non-umbrella workloads, but misses matches covered by an earlier umbrella right interval.",
+  "target_file": "engine.py",
+  "expected_min_failed_cases": 3,
+  "expected_caught_cases": [
+    "core_perf_dense_semi_umbrella",
+    "edge_semi_umbrella_nested_right",
+    "edge_anti_umbrella_nested_right"
+  ],
+  "hunk": {
+    "target": "        has_match = idx >= 0 and prefix_max_eff_end[idx] > l_start",
+    "replacement": "        has_match = idx >= 0 and r_eff_ends[idx] > l_start"
+  }
+}

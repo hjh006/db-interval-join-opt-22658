@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+id = "db-interval-join-opt-22658"
+order_id = "22658"
+title = "Grouped Half-Open Interval Join [start, end) Performance Optimization"
+title_zh = "同组半开区间连接性能优化：扫描线、前缀最大索引与数据倾斜优化"
+difficulty = "expert"
+category = "database-kernel"
+task_type = "performance-optimization"
+author = "PhoenAIx Studio"
+language = "python"
+python_requires = ">=3.9"
+dependencies = "stdlib-only"
+license = "MIT"
+
+[verifier]
+entrypoint = "verify.py"
+harbor_test_script = "tests/test.sh"
+harbor_solve_script = "solution/solve.sh"
+timeout_sec = 120
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workdir = "/workspace"

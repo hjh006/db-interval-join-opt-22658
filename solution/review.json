@@ -1,0 +1,54 @@
+{
+  "target": "solution",
+  "benchmark_id": "db-interval-join-opt-22658",
+  "automated_score": 60.0,
+  "automated_max": 60.0,
+  "rubric_scores": {
+    "Q1_algorithmic_complexity_and_architecture": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "Replaces O(N*M) nested loops with hash group partitioning, exact shrunk-interval min_overlap reduction [s, e-d+1), output-sensitive O((N+M)log(N+M)+K) Forward-Scan Dual-Sweep for INNER/LEFT, and output-independent O((N+M)logM) Prefix-Max Binary Search for SEMI/ANTI, achieving 87x-186x verified speedup across all 6 perf gates."
+    },
+    "Q2_code_clarity_and_edge_safety": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Clean modular helpers (_forward_scan_group, _semi_anti_group, _validate_and_extract), strict bool-safe integer validation, exact NULLS LAST canonical ordering, zero input mutation, and payload deep-copy isolation."
+    },
+    "T1_performance_and_scaling_coverage": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "solution/test.py explicitly benchmarks single hot-group sweep, umbrella min_overlap pruning, dense K=4M SEMI independence, skewed ANTI scaling, and a 4x asymptotic scaling ratio check."
+    },
+    "T2_edge_and_regression_depth": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Covers touching half-open boundaries across all 4 join modes, NULL vs empty-string group keys, degenerate/inverted intervals, exact min_overlap shrunk boundaries, umbrella-nested SEMI/ANTI prefix-max regressions, 64-bit timestamps, limit=0 stats, payload aliasing, input validation, and seeded randomized brute-force equivalence."
+    },
+    "T3_test_determinism_and_independence": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "18 standalone stdlib unittest cases with fixed seeds, zero external dependencies, deterministic assertions, fast runtime (<0.2s), and no workspace side effects."
+    },
+    "S_modification_scope": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Strictly modifies engine.py and adds test.py + notes.md; protected starter files (test_base.py, sample.json, SEED.txt) remain untouched."
+    },
+    "F_conventions_and_notes": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Pure Python 3.9+ stdlib with future annotations, deterministic CLI/JSON contract, verified diff patch, and concise complexity/proof notes in solution/notes.md."
+    }
+  },
+  "rubric_total": 40.0,
+  "rubric_max": 40.0,
+  "grand_total": 100.0,
+  "blockers": []
+}

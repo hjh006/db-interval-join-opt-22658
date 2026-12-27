@@ -1,0 +1,13 @@
+=== CANDIDATE (/private/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/tmps8lbsztr/trial_cand) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 16/16 (36.00/36.00) | edge: 18/18 (14.40/14.40) | legacy: 6/6 (9.60/9.60)
+  hidden_cases: 40/40 | automated_score: 60.00/60.00
+  perf_gates:
+    case_id                              starter_ms   cand_ms   speedup  budget_ms   status
+    core_perf_multi_group_partition           670.0      9.50     70.6x        250     PASS
+    core_perf_single_hot_group_sweep          925.0      8.57    107.9x        250     PASS
+    core_perf_skewed_hot_group_left           801.3      9.49     84.4x        250     PASS
+    core_perf_umbrella_min_overlap           1074.8      4.19    256.8x        250     PASS
+    core_perf_dense_semi_umbrella             694.0      4.63    149.9x        250     PASS
+    core_perf_anti_skewed_min_overlap         670.1      5.31    126.3x        250     PASS
+  blockers: 0
