@@ -1,4 +1,4 @@
-test_cli_matches_run_and_does_not_modify_file (test.TestOptimizedIntervalJoin) ... ERROR
+test_cli_matches_run_and_does_not_modify_file (test.TestOptimizedIntervalJoin) ... ok
 test_dense_limit_fenwick_and_topk_exactness (test.TestOptimizedIntervalJoin) ... ok
 test_dense_limit_with_sparse_early_left_rows (test.TestOptimizedIntervalJoin) ... ok
 test_dict_tombstone_adversarial_sweep (test.TestOptimizedIntervalJoin) ... ok
@@ -11,21 +11,7 @@ test_payload_deepcopy_and_non_aliasing (test.TestOptimizedIntervalJoin) ... ok
 test_randomized_differential_against_oracle (test.TestOptimizedIntervalJoin) ... ok
 test_validation_errors (test.TestOptimizedIntervalJoin) ... ok
 
-======================================================================
-ERROR: test_cli_matches_run_and_does_not_modify_file (test.TestOptimizedIntervalJoin)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-interval-join-opt-22658/trial/test.py", line 511, in test_cli_matches_run_and_does_not_modify_file
-    raw_before = sample_path.read_text(encoding="utf-8")
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
-    return io.open(self, mode, buffering, encoding, errors, newline,
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
-    return self._accessor.open(self, flags, mode)
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-interval-join-opt-22658/trial/sample.json'
+Ran 12 tests in 0.349s
 
-----------------------------------------------------------------------
-Ran 12 tests in 0.305s
-
-FAILED (errors=1)
+OK
